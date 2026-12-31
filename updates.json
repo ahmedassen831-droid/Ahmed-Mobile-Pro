@@ -1,16 +1,21 @@
 {
-  "version": "1.0.0",
-  "announcement": "እንኳን ወደ AHMED MOBILE PRO በደህና መጡ! ሁሉም ሞዴሎች በሙከራ እየተረጋገጡ ይጨመራሉ።",
+  "version": "1.1.0",
+  "announcement": "AHMED MOBILE PRO v1.1.0 — Fastboot OTG፣ USB-Serial/AT Diagnostics እና Online Schematics ዝግጁ ናቸው!",
   "models": [
-    { "cat": "Smartphone", "brand": "Samsung Galaxy A14 / A13 / A04", "chipset": "Exynos / MTK", "tool": "Odin / Official Tar", "status": "Verified" },
-    { "cat": "Smartphone", "brand": "Tecno Spark 10 / Camon 20", "chipset": "MediaTek Helio G37 / G85", "tool": "Scatter / Preloader", "status": "Verified" },
-    { "cat": "Smartphone", "brand": "Infinix Hot 30 / Note 30", "chipset": "MediaTek Helio G88 / G99", "tool": "Scatter / SP Flash", "status": "Verified" },
-    { "cat": "Smartphone", "brand": "itel A60 / S23", "chipset": "Unisoc SC9863A / T606", "tool": "PAC / SPD Upgrade", "status": "Testing" },
-    { "cat": "Smartphone", "brand": "Xiaomi Redmi Note 11 / 12", "chipset": "Qualcomm Snapdragon 680 / 685", "tool": "Fastboot / EDL", "status": "Verified" },
+    { "cat": "Smartphone", "brand": "Samsung Galaxy A14 / A13 / A04", "chipset": "Exynos / MTK", "tool": "Odin / MTP / ADB", "status": "Verified" },
+    { "cat": "Smartphone", "brand": "Tecno Spark 10 / Camon 20", "chipset": "MediaTek Helio G37 / G85", "tool": "MTK Preloader / Fastboot", "status": "Verified" },
+    { "cat": "Smartphone", "brand": "Infinix Hot 30 / Note 30", "chipset": "MediaTek Helio G88 / G99", "tool": "MTK / Fastboot", "status": "Verified" },
+    { "cat": "Smartphone", "brand": "itel A60 / S23", "chipset": "Unisoc SC9863A / T606", "tool": "PAC / SPD Diagnostics", "status": "Testing" },
+    { "cat": "Smartphone", "brand": "Xiaomi Redmi Note 11 / 12", "chipset": "Qualcomm Snapdragon 680 / 685", "tool": "Fastboot OTG / EDL", "status": "Verified" },
     { "cat": "Smartphone", "brand": "Oppo / Vivo / Huawei / Nokia", "chipset": "MTK / Qualcomm / Kirin", "tool": "Tested Official Builds", "status": "Incremental" },
-    { "cat": "Keypad", "brand": "Nokia 105 / 106 / 150", "chipset": "MediaTek MT6261 / Unisoc", "tool": "BIN / PAC Backup", "status": "Verified" },
-    { "cat": "Keypad", "brand": "itel it2160 / it5081", "chipset": "Spreadtrum / Unisoc SC6531E", "tool": "PAC Upgrade", "status": "Verified" },
-    { "cat": "Keypad", "brand": "Tecno T301 / T528 / T474", "chipset": "MTK / RDA / SPD", "tool": "BIN / PAC", "status": "Testing" }
+    { "cat": "Keypad", "brand": "Nokia 105 / 106 / 150", "chipset": "MediaTek MT6261 / Unisoc", "tool": "USB Serial / AT", "status": "Verified" },
+    { "cat": "Keypad", "brand": "itel it2160 / it5081", "chipset": "Spreadtrum / Unisoc SC6531E", "tool": "USB Serial / AT", "status": "Verified" },
+    { "cat": "Keypad", "brand": "Tecno T301 / T528 / T474", "chipset": "MTK / RDA / SPD", "tool": "USB Serial / AT", "status": "Testing" }
+  ],
+  "schematics": [
+    { "title": "Charging Way (VBUS 5V -> CHG IC -> VBAT 4.2V)", "models": "Tecno / Infinix / Samsung A-Series", "tip": "No Charging: Check USB Port pins 1 & 4, OVP Diode, and VBUS cap for short." },
+    { "title": "Display Backlight (LED+ 18V-24V Boost Circuit)", "models": "Xiaomi / Tecno / itel LCD", "tip": "Black display with faint image: Check Boost Coil, Schottky Diode & LED_A line." },
+    { "title": "Power On / Boot Line (PWRKEY & PMIC)", "models": "Smartphones & Keypad Phones", "tip": "Dead phone check: Measure VBAT short first, then PWRKEY 1.8V-3.8V drop." }
   ],
   "valid_keys": [
     "AMP-2026-TECH-PRO1",
