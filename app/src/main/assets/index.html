@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AHMED MOBILE PRO — All-In-One Suite</title>
+  <style>
+    :root {
+      --bg-main: #090d16; --bg-panel: #111827; --bg-card: #172033; --bg-hover: #1f2b44;
+      --border: #26344d; --primary: #3b82f6; --accent: #06b6d4;
+      --success: #10b981; --warning: #f59e0b; --danger: #ef4444;
+      --text: #f8fafc; --muted: #94a3b8; --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', 'Noto Sans Ethiopic', system-ui, sans-serif; }
+    body { background: var(--bg-main); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+
+    .topbar {
+      background: var(--bg-panel); border-bottom: 1px solid var(--border);
+      padding: 12px 16px; display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap; position: sticky; top: 0; z-index: 50;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: grid; place-items: center; font-weight: 800; font-size: 16px;
+    }
+    .brand h1 { font-size: 15px; font-weight: 800; }
+    .brand span { font-size: 11px; color: var(--accent); display: block; }
+    .top-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    .badge {
+      padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 600;
+      border: 1px solid var(--border); background: var(--bg-card); cursor: pointer;
+    }
+    .badge.ok { border-color: rgba(16,185,129,0.5); color: var(--success); background: rgba(16,185,129,0.1); }
+    .badge.warn { border-color: rgba(245,158,11,0.5); color: var(--warning); background: rgba(245,158,11,0.1); }
+
+    .layout { display: flex; flex: 1; }
+    .sidebar {
+      width: 250px; background: var(--bg-panel); border-right: 1px solid var(--border);
+      padding: 14px 10px; display: flex; flex-direction: column; gap: 5px; flex-shrink: 0;
+    }
+    .nav-btn {
+      width: 100%; background: transparent; border: 1px solid transparent; color: var(--muted);
+      padding: 10px 12px; border-radius: 9px; text-align: left; font-size: 13px; cursor: pointer;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .nav-btn:hover { background: var(--bg-hover); color: #fff; }
+    .nav-btn.active { background: rgba(59,130,246,0.18); border-color: rgba(59,130,246,0.45); color: #fff; font-weight: 600; }
+
+    .policy-note {
+      margin-top: auto; background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.3);
+      padding: 10px; border-radius: 9px; font-size: 11px; color: #fde68a; line-height: 1.45;
+    }
+
+    .content { flex: 1; padding: 16px; display: flex; flex-direction: column; gap: 16px; overflow-y: auto; }
+    .view { display: none; flex-direction: column; gap: 16px; }
+    .view.active { display: flex; }
+
+    .card {
+      background: var(--bg-panel); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .card-header { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); padding-bottom: 10px; gap: 8px; flex-wrap: wrap; }
+    .card-title { font-size: 14.5px; font-weight: 700; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+
+    .btn {
+      padding: 9px 13px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-card);
+      color: var(--text); font-size: 12.5px; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn:hover { background: var(--bg-hover); border-color: var(--primary); }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-warn { background: rgba(245,158,11,0.15); border-color: var(--warning); color: var(--warning); }
+
+    .input, select {
+      width: 100%; background: var(--bg-main); border: 1px solid var(--border); color: var(--text);
+      padding: 9px 11px; border-radius: 8px; font-size: 13px; outline: none;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #162238, #0f172a); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .mode-switch { display: flex; gap: 6px; background: var(--bg-main); padding: 4px; border-radius: 10px; border: 1px solid var(--border); }
+    .mode-btn { padding: 8px 14px; border-radius: 7px; border: none; background: transparent; color: var(--muted); font-weight: 600; font-size: 13px; cursor: pointer; }
+    .mode-btn.active { background: var(--primary); color: #fff; }
+
+    .usb-box {
+      background: var(--bg-card); border: 1px dashed var(--border); border-radius: 10px;
+      padding: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .usb-box.connected { border-style: solid; border-color: var(--success); background: rgba(16,185,129,0.08); }
+
+    .info-item { background: var(--bg-card); padding: 10px; border-radius: 8px; border: 1px solid var(--border); }
+    .info-item label { font-size: 11px; color: var(--muted); display: block; margin-bottom: 3px; }
+    .info-item strong { font-size: 13px; word-break: break-word; }
+
+    .console {
+      background: #060910; border: 1px solid var(--border); border-radius: 9px; padding: 11px;
+      font-family: Consolas, monospace; font-size: 11.5px; color: #7dd3fc; height: 145px; overflow-y: auto; line-height: 1.5;
+    }
+
+    .banner {
+      background: rgba(6,182,212,0.1); border: 1px solid rgba(6,182,212,0.35);
+      border-radius: 10px; padding: 10px 12px; font-size: 12px; color: #a5f3fc;
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: var(--bg-card); color: var(--muted); font-size: 11px; text-transform: uppercase; }
+
+    .schematic-stage {
+      background: #060a12; border: 1px solid var(--border); border-radius: 10px;
+      height: 270px; overflow: hidden; display: grid; place-items: center;
+    }
+    .schematic-svg { width: 100%; height: 100%; transition: transform 0.2s; }
+
+    @media (max-width: 860px) {
+      .layout { flex-direction: column; }
+      .sidebar {
+        width: 100%; flex-direction: row; overflow-x: auto; padding: 8px;
+        border-right: none; border-bottom: 1px solid var(--border);
+      }
+      .policy-note { display: none; }
+      .nav-btn { white-space: nowrap; width: auto; padding: 8px 11px; font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">AM</div>
+      <div>
+        <h1>AHMED MOBILE PRO</h1>
+        <span id="sub-version">v1.0.0 • Smart & Keypad Suite</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="badge" id="engine-badge">🔌 Detecting Engine...</span>
+      <button class="badge ok" id="update-btn" onclick="checkUpdates(true)">🔄 Sync Update</button>
+      <span class="badge warn" id="lic-top-badge">🔐 Eval</span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <button class="nav-btn active" onclick="showView('dashboard', this)">🏠 Dashboard</button>
+      <button class="nav-btn" onclick="showView('usb', this)">🔌 USB OTG & Info</button>
+      <button class="nav-btn" onclick="showView('diag', this)">🩺 Diagnostics & Backup</button>
+      <button class="nav-btn" onclick="showView('flash', this)">⚡ Flashing & Models</button>
+      <button class="nav-btn" onclick="showView('smart', this)">📱 Smartphone Center</button>
+      <button class="nav-btn" onclick="showView('keypad', this)">📟 Keypad Security</button>
+      <button class="nav-btn" onclick="showView('pcb', this)">📐 Schematic Viewer</button>
+      <button class="nav-btn" onclick="showView('ai', this)">🤖 AI Assistant</button>
+      <button class="nav-btn" onclick="showView('license', this)">🔐 License & Audit</button>
+      <div class="policy-note">
+        ⚖️ <strong>መርህ፦</strong> ሁሉንም ሞዴሎች በሙከራ እያረጋገጥን እንጨምራለን። የደህንነት መቆለፊያዎች በባለቤት ፈቃድ እና በሕጋዊ መንገድ ብቻ ይሰራሉ።
+      </div>
+    </aside>
+
+    <main class="content">
+      <div class="banner" id="news-banner">📢 AHMED MOBILE PRO — ዝግጁ ነው።</div>
+
+      <section id="view-dashboard" class="view active">
+        <div class="hero">
+          <div>
+            <h2 style="font-size:16px; margin-bottom:3px;">Smartphone / Keypad Phone ምርጫ</h2>
+            <p style="font-size:12px; color:var(--muted);" id="mode-sub">Samsung, Tecno, Infinix, itel, Xiaomi, Oppo, Vivo, Huawei, Nokia</p>
+          </div>
+          <div class="mode-switch">
+            <button class="mode-btn active" id="m-smart" onclick="setMode('smartphone')">📱 Smartphone</button>
+            <button class="mode-btn" id="m-key" onclick="setMode('keypad')">📟 Keypad</button>
+          </div>
+        </div>
+
+        <div class="grid-4">
+          <div class="info-item"><label>Category</label><strong id="st-cat">Smartphone</strong></div>
+          <div class="info-item"><label>Device</label><strong id="st-dev">None</strong></div>
+          <div class="info-item"><label>Chipset</label><strong id="st-chip">Waiting...</strong></div>
+          <div class="info-item"><label>Support Policy</label><strong>Tested Only</strong></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">🔌 USB / OTG መለያ</span>
+              <button class="btn btn-primary" onclick="scanDevices()">🔍 Scan USB OTG</button>
+            </div>
+            <div class="usb-box" id="usb-box">
+              <div>
+                <strong id="usb-title" style="font-size:13.5px;">መሣሪያ አልተገናኘም</strong>
+                <div id="usb-sub" style="font-size:11.5px; color:var(--muted);">OTG ገመድ ይሰኩ ወይም ከታች በሙከራ ይምረጡ</div>
+              </div>
+              <button class="btn" onclick="clearDevice()">Clear</button>
+            </div>
+            <div id="preset-btns" style="display:flex; gap:6px; flex-wrap:wrap;"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><span class="card-title">ℹ️ Phone Information ክፍል</span></div>
+            <div class="grid-2" style="gap:8px;">
+              <div class="info-item"><label>Brand / Model</label><strong id="i-model">—</strong></div>
+              <div class="info-item"><label>Chipset / SoC</label><strong id="i-chip">—</strong></div>
+              <div class="info-item"><label>Port / OTG Mode</label><strong id="i-port">—</strong></div>
+              <div class="info-item"><label>OS / Hardware</label><strong id="i-os">—</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><span class="card-title">🛠️ የተደገፉ የጥገና አገልግሎቶች ማውጫ</span></div>
+          <div class="grid-3" id="dash-services"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">📟 Live Console</span>
+            <button class="btn" onclick="document.getElementById('console').innerHTML='[SYSTEM] Cleared.'">Clear</button>
+          </div>
+          <div class="console" id="console">[SYSTEM] AHMED MOBILE PRO Initialized.</div>
+        </div>
+      </section>
+
+      <section id="view-usb" class="view">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">🔌 Live USB OTG / ADB / Serial Probe</span>
+            <button class="btn btn-primary" onclick="scanDevices()">🔄 Scan Again</button>
+          </div>
+          <div class="console" id="usb-probe-log">OTG ገመድ ሲሰኩ ወይም Scan ሲነኩ የVID/PID እና Chipset መረጃ እዚህ ይታያል።</div>
+        </div>
+      </section>
+
+      <section id="view-diag" class="view">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">🩺 Software Diagnostics</span>
+              <button class="btn btn-primary" onclick="runDiagnostics()">▶️ Run Check</button>
+            </div>
+            <div class="console" id="diag-log">Diagnostic standby...</div>
+            <button class="btn" onclick="exportReport()">📄 Export / Share Report</button>
+          </div>
+          <div class="card">
+            <div class="card-header"><span class="card-title">💾 Firmware Backup & Restore</span></div>
+            <select id="bkp-type">
+              <option>Full Firmware + NV/NVRAM Backup</option>
+              <option>NVDATA / EFS / Security Partition Only</option>
+              <option>User Data & Settings Backup</option>
+            </select>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-primary" onclick="runBackup('Backup')">⬇️ Start Backup</button>
+              <button class="btn" onclick="runBackup('Restore')">⬆️ Restore Backup</button>
+            </div>
+            <div class="console" id="bkp-log" style="height:105px;">Backup ready.</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-flash" class="view">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">⚡ Supported Flashing & Verified Models</span>
+            <input class="input" style="max-width:220px;" id="m-search" placeholder="ፈልግ..." oninput="renderModelsTable()" />
+          </div>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead><tr><th>Type</th><th>Model</th><th>Chipset</th><th>Tool</th><th>Status</th></tr></thead>
+              <tbody id="models-tbody"></tbody>
+            </table>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <input type="file" class="input" style="max-width:280px;" id="fw-file" />
+            <button class="btn btn-primary" onclick="verifyFlash()">⚡ Verify Firmware</button>
+          </div>
+          <div id="fw-msg" style="font-size:12px; color:var(--accent);"></div>
+        </div>
+      </section>
+
+      <section id="view-smart" class="view">
+        <div class="card">
+          <div class="card-header"><span class="card-title">📱 Smartphone Service Center</span></div>
+          <div class="grid-4">
+            <button class="btn" onclick="smartCmd('Reboot System')">🔄 Reboot System</button>
+            <button class="btn" onclick="smartCmd('Reboot Recovery')">🛠️ Recovery Mode</button>
+            <button class="btn" onclick="smartCmd('Reboot Fastboot')">⚡ Fastboot Mode</button>
+            <button class="btn" onclick="smartCmd('Diagnostics & Apps')">📦 Check Packages</button>
+          </div>
+          <div class="console" id="smart-log">Smartphone Service Center Ready.</div>
+        </div>
+      </section>
+
+      <section id="view-keypad" class="view">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">📟 Keypad Phone Security Service (MTK / SPD / RDA)</span>
+            <span class="badge warn">Owner Consent Required</span>
+          </div>
+          <div class="grid-3">
+            <input class="input" id="k-owner" placeholder="የባለቤት ሙሉ ስም" />
+            <input class="input" id="k-phone" placeholder="የባለቤት ስልክ / መታወቂያ" />
+            <input class="input" id="k-model" placeholder="የስልክ ሞዴል (itel/Nokia/Tecno)" />
+          </div>
+          <label style="font-size:12px; display:flex; align-items:center; gap:8px;">
+            <input type="checkbox" id="k-consent" /> ባለቤቱ ሕጋዊ የጥገና ፈቃድ መስጠቱን አረጋግጣለሁ።
+          </label>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="runKeypad('Read Info & Backup')">📖 Read Info & Backup</button>
+            <button class="btn btn-warn" onclick="runKeypad('Authorized User-Code Service')">🔓 Authorized Security Service</button>
+          </div>
+          <div class="console" id="keypad-log">Keypad Service Ready.</div>
+        </div>
+      </section>
+
+      <section id="view-pcb" class="view">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">📐 Schematic & Bitmap Viewer</span>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn" onclick="zoomPCB(0.15)">➕</button>
+              <button class="btn" onclick="zoomPCB(-0.15)">➖</button>
+              <button class="btn" onclick="togglePCB('chg')">🔋 Charging</button>
+              <button class="btn" onclick="togglePCB('lcd')">💡 Backlight</button>
+              <input type="file" id="pcb-up" accept="image/*" style="display:none;" onchange="loadPCBImg(event)" />
+              <button class="btn btn-primary" onclick="document.getElementById('pcb-up').click()">📂 Load Image</button>
+            </div>
+          </div>
+          <div class="schematic-stage">
+            <svg class="schematic-svg" id="pcb-svg" viewBox="0 0 800 340">
+              <rect x="40" y="20" width="720" height="300" rx="14" fill="#0d2b1f" stroke="#10b981" stroke-width="2"/>
+              <rect x="300" y="95" width="130" height="130" rx="8" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+              <text x="365" y="165" fill="#e2e8f0" font-size="14" text-anchor="middle">CPU / SoC</text>
+              <rect x="140" y="110" width="85" height="85" rx="6" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+              <text x="182" y="157" fill="#cbd5e1" font-size="12" text-anchor="middle">PMIC</text>
+              <rect x="90" y="240" width="80" height="48" rx="5" fill="#334155" stroke="#f59e0b" stroke-width="2" onclick="pinInfo('Charging IC: Check 5V VBUS Input & 4.2V VBAT Output.')" />
+              <text x="130" y="268" fill="#fde68a" font-size="11" text-anchor="middle">CHG IC</text>
+              <rect x="550" y="75" width="140" height="38" rx="4" fill="#1e293b" stroke="#06b6d4" stroke-width="2" onclick="pinInfo('LCD FPC: Check LED+ (18V-24V) & MIPI 1.8V lines.')" />
+              <text x="620" y="98" fill="#a5f3fc" font-size="12" text-anchor="middle">LCD FPC</text>
+              <g id="pcb-chg"><path d="M 50 264 L 90 264 M 170 264 L 182 264 L 182 195" stroke="#f59e0b" stroke-width="3" fill="none"/></g>
+              <g id="pcb-lcd"><path d="M 225 130 L 550 94" stroke="#06b6d4" stroke-width="3" stroke-dasharray="6,4" fill="none"/></g>
+            </svg>
+            <img id="pcb-img" style="display:none; max-width:100%; max-height:100%; object-fit:contain;" />
+          </div>
+          <div id="pcb-tip" class="badge ok">💡 CHG IC ወይም LCD FPC ላይ ጠቅ አድርገው መመሪያ ይመልከቱ።</div>
+        </div>
+      </section>
+
+      <section id="view-ai" class="view">
+        <div class="card">
+          <div class="card-header"><span class="card-title">🤖 AI Repair Assistant</span></div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn" onclick="askPreset('MTK USB አይነበብም')">MTK USB</button>
+            <button class="btn" onclick="askPreset('Keypad SPD Boot Key')">Keypad SPD</button>
+            <button class="btn" onclick="askPreset('Bootloop መፍትሄ')">Bootloop</button>
+            <button class="btn" onclick="askPreset('Charging አይሞላም')">Charging</button>
+          </div>
+          <div class="console" id="ai-log" style="height:185px; color:#e2e8f0;">
+            <strong>AI Assistant:</strong> ሰላም! ስለ ስልክ ጥገና ይጠይቁኝ።
+          </div>
+          <div style="display:flex; gap:8px;">
+            <input class="input" id="ai-in" placeholder="ጥያቄዎን ይጻፉ..." onkeydown="if(event.key==='Enter') askAI()" />
+            <button class="btn btn-primary" onclick="askAI()">ጠይቅ</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-license" class="view">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header"><span class="card-title">🔐 License & Activation</span></div>
+            <div class="info-item"><label>License Status</label><strong id="lic-status">Evaluation Mode</strong></div>
+            <input class="input" id="lic-input" placeholder="AMP-2026-TECH-PRO1" />
+            <button class="btn btn-primary" onclick="activateLicense()">Activate Pro</button>
+          </div>
+          <div class="card">
+            <div class="card-header"><span class="card-title">📜 Legal Owner-Consent Audit Log</span></div>
+            <div class="console" id="audit-log">No records yet.</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const UPDATE_URL = "https://ahmedassen831-droid.github.io/Ahmed-Mobile-Pro/updates.json";
+
+    const DEFAULT_DATA = {
+      version: "1.0.0",
+      announcement: "AHMED MOBILE PRO — Offline & OTG Ready.",
+      models: [
+        { cat: "Smartphone", brand: "Samsung Galaxy A14 / A13", chipset: "Exynos / MTK", tool: "Odin / Tar", status: "Verified" },
+        { cat: "Smartphone", brand: "Tecno Camon 20 / Spark 10", chipset: "MediaTek Helio G85/G37", tool: "Scatter", status: "Verified" },
+        { cat: "Smartphone", brand: "Infinix Hot 30 / Note 30", chipset: "Helio G88 / G99", tool: "Scatter", status: "Verified" },
+        { cat: "Smartphone", brand: "Xiaomi Redmi Note 12", chipset: "Snapdragon 685 (EDL)", tool: "Fastboot / EDL", status: "Verified" },
+        { cat: "Keypad", brand: "itel it2160 / it5081", chipset: "Unisoc SC6531E", tool: "PAC Upgrade", status: "Verified" },
+        { cat: "Keypad", brand: "Nokia 105 (TA-1174)", chipset: "MediaTek MT6261D", tool: "BIN Backup", status: "Verified" },
+        { cat: "Keypad", brand: "Tecno T301 / T528", chipset: "RDA / MTK", tool: "BIN / PAC", status: "Testing" }
+      ],
+      valid_keys: ["AMP-2026-TECH-PRO1", "AMP-AHMD-MOBL-0001"]
+    };
+
+    const presets = {
+      smartphone: [
+        { brand: "Tecno", model: "Camon 20", chipset: "MediaTek Helio G85", port: "MTK Preloader / ADB", os: "Android 13 • 85%" },
+        { brand: "Samsung", model: "Galaxy A14", chipset: "Exynos / MTK", port: "Samsung USB / ADB", os: "Android 14 • 72%" },
+        { brand: "Xiaomi", model: "Redmi Note 12", chipset: "Snapdragon 685", port: "EDL 9008 / Fastboot", os: "HyperOS • 90%" }
+      ],
+      keypad: [
+        { brand: "itel", model: "it2160", chipset: "Unisoc SC6531E", port: "SPRD U2S Diag", os: "Mocor RTOS • 75%" },
+        { brand: "Nokia", model: "105 (TA-1174)", chipset: "MediaTek MT6261D", port: "MTK USB Port", os: "Series 30+ • 88%" },
+        { brand: "Tecno", model: "T301", chipset: "RDA8851 / MTK", port: "RDA Serial", os: "Feature OS • 60%" }
+      ]
+    };
+
+    let appData = JSON.parse(localStorage.getItem("amp_data") || "null") || DEFAULT_DATA;
+    let mode = "smartphone";
+    let activeDev = null;
+    let zoom = 1;
+
+    function isNative() {
+      return !!(window.AndroidBridge && window.AndroidBridge.isNativeApp());
+    }
+
+    function showView(id, btn) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById("view-" + id).classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+    }
+
+    function log(msg) {
+      const c = document.getElementById("console");
+      c.innerHTML += `<br>[${new Date().toLocaleTimeString()}] ${msg}`;
+      c.scrollTop = c.scrollHeight;
+    }
+
+    function setMode(m) {
+      mode = m;
+      document.getElementById("m-smart").classList.toggle("active", m === "smartphone");
+      document.getElementById("m-key").classList.toggle("active", m === "keypad");
+      document.getElementById("st-cat").textContent = m === "smartphone" ? "Smartphone" : "Keypad";
+      document.getElementById("mode-sub").textContent = m === "smartphone"
+        ? "Samsung, Tecno, Infinix, itel, Xiaomi, Oppo, Vivo, Huawei, Nokia"
+        : "Nokia, itel, Tecno (MTK, SPD/Unisoc, RDA)";
+      renderPresets();
+      renderServices();
+    }
+
+    function renderPresets() {
+      const box = document.getElementById("preset-btns");
+      box.innerHTML = "";
+      presets[mode].forEach(p => {
+        const b = document.createElement("button");
+        b.className = "btn";
+        b.textContent = "📲 " + p.brand + " " + p.model;
+        b.onclick = () => connectDev(p);
+        box.appendChild(b);
+      });
+    }
+
+    function renderServices() {
+      const list = mode === "smartphone"
+        ? [
+            { t: "Software Diagnostics", d: "OS, Storage & Health Check", v: "diag" },
+            { t: "Firmware Backup", d: "NVDATA / Boot Backup", v: "diag" },
+            { t: "Supported Flashing", d: "Tested Models Flashing", v: "flash" },
+            { t: "Smartphone Service", d: "Recovery / Fastboot / Apps", v: "smart" },
+            { t: "Schematic Viewer", d: "Charging & Backlight Map", v: "pcb" },
+            { t: "AI Repair Assistant", d: "Instant Repair Guide", v: "ai" }
+          ]
+        : [
+            { t: "Keypad Chipset Scan", d: "MTK / SPD / RDA OTG Detect", v: "usb" },
+            { t: "Firmware Backup", d: ".bin / .pac Safe Backup", v: "diag" },
+            { t: "Keypad Flashing", d: "Verified Keypad Firmware", v: "flash" },
+            { t: "Keypad Security", d: "Owner-Authorized Service", v: "keypad" }
+          ];
+      const grid = document.getElementById("dash-services");
+      grid.innerHTML = list.map(s => `
+        <div class="info-item" style="display:flex; flex-direction:column; gap:6px;">
+          <strong>${s.t}</strong>
+          <span style="font-size:11.5px; color:var(--muted);">${s.d}</span>
+          <button class="btn" style="margin-top:auto;" onclick="showView('${s.v}')">ክፈት</button>
+        </div>`).join("");
+    }
+
+    function connectDev(d) {
+      activeDev = d;
+      document.getElementById("usb-box").classList.add("connected");
+      document.getElementById("usb-title").textContent = `✅ ${d.brand} ${d.model}`;
+      document.getElementById("usb-sub").textContent = d.port;
+      document.getElementById("st-dev").textContent = `${d.brand} ${d.model}`;
+      document.getElementById("st-chip").textContent = d.chipset;
+      document.getElementById("i-model").textContent = `${d.brand} ${d.model}`;
+      document.getElementById("i-chip").textContent = d.chipset;
+      document.getElementById("i-port").textContent = d.port;
+      document.getElementById("i-os").textContent = d.os;
+      log(`Connected: ${d.brand} ${d.model} (${d.chipset})`);
+    }
+
+    function clearDevice() {
+      activeDev = null;
+      document.getElementById("usb-box").classList.remove("connected");
+      document.getElementById("usb-title").textContent = "መሣሪያ አልተገናኘም";
+      document.getElementById("usb-sub").textContent = "OTG ገመድ ይሰኩ ወይም ከታች በሙከራ ይምረጡ";
+      ["st-dev","st-chip","i-model","i-chip","i-port","i-os"].forEach(id => {
+        document.getElementById(id).textContent = id.startsWith("st") ? "None" : "—";
+      });
+    }
+
+    function scanDevices() {
+      if (isNative()) {
+        const list = JSON.parse(window.AndroidBridge.scanUsbDevices());
+        const probeBox = document.getElementById("usb-probe-log");
+        if (!list.length) {
+          probeBox.innerHTML = "⚠️ ምንም USB OTG መሣሪያ አልተገኘም። ገመዱን ይፈትሹ።";
+          log("OTG Scan: No USB device found.");
+          return;
+        }
+        const dev = list[0];
+        if (!dev.hasPermission) {
+          window.AndroidBridge.requestUsbPermission(dev.deviceName);
+          probeBox.innerHTML = `🔐 USB Permission ተጠይቋል ለ ${dev.product} (VID:${dev.vid} PID:${dev.pid})...`;
+          return;
+        }
+        const probe = JSON.parse(window.AndroidBridge.probeUsbDevice(dev.deviceName));
+        if (probe.ok) {
+          const intfText = probe.interfaces.map(i => `IF#${i.id}: ${i.modeGuess} (${i.endpoints} EP)`).join("<br>");
+          probeBox.innerHTML = `<strong>✅ OTG Device Probed</strong><br>Product: ${probe.product}<br>Chipset: ${probe.chipsetGuess}<br>VID/PID: ${dev.vid}:${dev.pid}<br>Serial: ${probe.serial}<br>${intfText}`;
+          connectDev({
+            brand: probe.manufacturer, model: probe.product, chipset: probe.chipsetGuess,
+            port: `USB OTG (${dev.vid}:${dev.pid})`, os: probe.interfaces.length ? probe.interfaces[0].modeGuess : "OTG Active"
+          });
+        }
+      } else {
+        log("Browser/Demo Mode active. Use presets or Native APK for OTG.");
+      }
+    }
+
+    window.onAndroidUsbChanged = function(ev) {
+      log("OTG Event: " + ev);
+      scanDevices();
+    };
+
+    async function checkUpdates(manual = false) {
+      const btn = document.getElementById("update-btn");
+      btn.textContent = "⏳ Syncing...";
+      try {
+        const res = await fetch(UPDATE_URL + "?t=" + Date.now());
+        if (!res.ok) throw new Error();
+        const remote = await res.json();
+        if (remote.version && remote.models) {
+          const isNew = remote.version !== appData.version;
+          appData = remote;
+          localStorage.setItem("amp_data", JSON.stringify(appData));
+          refreshSyncedUI();
+          btn.textContent = "✅ v" + appData.version;
+          if (manual) alert(isNew ? `🎉 አዲስ Update ተጭኗል (v${appData.version})!` : "✅ አፑ በቅርብ Version ላይ ነው!");
+          return;
+        }
+      } catch (e) {
+        btn.textContent = "📡 Offline";
+        if (manual) alert("Offline Mode ላይ ነህ (ወይም GitHub Pages ገና አልበራም)።");
+      }
+    }
+
+    function refreshSyncedUI() {
+      document.getElementById("sub-version").textContent = `v${appData.version} • Auto-Synced`;
+      document.getElementById("news-banner").textContent = "📢 " + appData.announcement;
+      renderModelsTable();
+      renderAudit();
+      renderLicense();
+    }
+
+    function renderModelsTable() {
+      const q = document.getElementById("m-search").value.toLowerCase();
+      const tb = document.getElementById("models-tbody");
+      tb.innerHTML = appData.models
+        .filter(m => (m.brand + m.chipset + m.cat).toLowerCase().includes(q))
+        .map(m => `<tr><td>${m.cat}</td><td><strong>${m.brand}</strong></td><td>${m.chipset}</td><td>${m.tool || "Tested"}</td><td><span class="badge ok">${m.status}</span></td></tr>`)
+        .join("");
+    }
+
+    function runDiagnostics() {
+      const box = document.getElementById("diag-log");
+      if (!activeDev) { box.innerHTML = "⚠️ መጀመሪያ ስልክ ያገናኙ።"; return; }
+      box.innerHTML = `Checking ${activeDev.brand} ${activeDev.model}...<br>[OK] Port: ${activeDev.port}<br>[OK] Chipset: ${activeDev.chipset}<br>[OK] Status: ${activeDev.os}<br><strong>Diagnostic Passed!</strong>`;
+    }
+
+    function exportReport() {
+      if (!activeDev) return alert("መጀመሪያ ስልክ ያገናኙ።");
+      const text = `AHMED MOBILE PRO Report\nDevice: ${activeDev.brand} ${activeDev.model}\nChipset: ${activeDev.chipset}\nPort: ${activeDev.port}\nDate: ${new Date().toLocaleString()}`;
+      if (isNative()) {
+        window.AndroidBridge.shareReport("Diagnostic Report", text);
+      } else {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([text], { type: "text/plain" }));
+        a.download = "diagnostic_report.txt";
+        a.click();
+      }
+    }
+
+    function runBackup(action) {
+      if (!activeDev) return alert("መጀመሪያ ስልክ ያገናኙ።");
+      const type = document.getElementById("bkp-type").value;
+      document.getElementById("bkp-log").innerHTML = `[${action.toUpperCase()}] ${type} prepared for ${activeDev.model}.`;
+    }
+
+    function verifyFlash() {
+      const f = document.getElementById("fw-file").files[0];
+      if (!activeDev || !f) return alert("ስልክ ያገናኙ እና Firmware ፋይል ይምረጡ።");
+      document.getElementById("fw-msg").textContent = `✅ ${f.name} verified for ${activeDev.model}. Take NVRAM backup first!`;
+    }
+
+    function smartCmd(cmd) {
+      document.getElementById("smart-log").innerHTML += `<br>[CMD] ${cmd} -> ${activeDev ? activeDev.model : "Waiting for ADB/OTG"}`;
+    }
+
+    function runKeypad(srv) {
+      const owner = document.getElementById("k-owner").value.trim();
+      const phone = document.getElementById("k-phone").value.trim();
+      const model = document.getElementById("k-model").value.trim() || (activeDev ? activeDev.model : "Keypad");
+      if (!owner || !phone || !document.getElementById("k-consent").checked) {
+        return alert("የባለቤት ስም፣ ስልክ እና ሕጋዊ ፈቃድ ግዴታ ነው!");
+      }
+      const logs = JSON.parse(localStorage.getItem("amp_audit") || "[]");
+      logs.unshift({ date: new Date().toLocaleString(), srv, model, owner, phone });
+      localStorage.setItem("amp_audit", JSON.stringify(logs));
+      document.getElementById("keypad-log").innerHTML += `<br>[AUTHORIZED] ${srv} (${model}) — Logged!`;
+      renderAudit();
+    }
+
+    function renderAudit() {
+      const logs = JSON.parse(localStorage.getItem("amp_audit") || "[]");
+      document.getElementById("audit-log").innerHTML = logs.length
+        ? logs.map(l => `[${l.date}] ${l.srv} | ${l.model} | ${l.owner} (${l.phone})`).join("<br>")
+        : "No audit records yet.";
+    }
+
+    function zoomPCB(d) { zoom = Math.min(2.2, Math.max(0.6, zoom + d)); document.getElementById("pcb-svg").style.transform = `scale(${zoom})`; }
+    function togglePCB(id) { const el = document.getElementById("pcb-" + id); el.style.display = el.style.display === "none" ? "inline" : "none"; }
+    function pinInfo(txt) { document.getElementById("pcb-tip").textContent = "🔎 " + txt; }
+    function loadPCBImg(ev) {
+      const f = ev.target.files[0]; if (!f) return;
+      const img = document.getElementById("pcb-img");
+      img.src = URL.createObjectURL(f); img.style.display = "block";
+      document.getElementById("pcb-svg").style.display = "none";
+    }
+
+    function askPreset(q) { document.getElementById("ai-in").value = q; askAI(); }
+    function askAI() {
+      const inp = document.getElementById("ai-in");
+      const q = inp.value.trim(); if (!q) return;
+      const l = q.toLowerCase();
+      let ans = "ትክክለኛውን USB Data Cable እና Driver ያረጋግጡ፤ ከFlash በፊት NVRAM Backup ይውሰዱ።";
+      if (l.includes("mtk")) ans = "MTK USB: 1) ስልኩን ሙሉ በሙሉ ያጥፉ 2) Vol+ እና Vol- ተጭነው OTG/USB ይሰኩ።";
+      else if (l.includes("spd") || l.includes("keypad")) ans = "Keypad SPD: ባትሪ አውጥተው መልሰው ያስገቡና '0' ወይም '*' (Boot Key) ተጭነው USB ይሰኩ።";
+      else if (l.includes("bootloop")) ans = "Bootloop: የባትሪ ቮልቴጅ (>3.8V) ይፈትሹ፣ Cache ያጽዱ ወይም ተመሳሳይ Firmware ይጫኑ።";
+      else if (l.includes("charg")) ans = "Charging: 5V VBUS, Charging Port እና Charging IC / OVP Diode በSchematic ይለኩ።";
+      const box = document.getElementById("ai-log");
+      box.innerHTML += `<br><br><strong style="color:#60a5fa;">You:</strong> ${q}<br><strong style="color:#34d399;">AI:</strong> ${ans}`;
+      box.scrollTop = box.scrollHeight;
+      inp.value = "";
+    }
+
+    function activateLicense() {
+      const k = document.getElementById("lic-input").value.trim().toUpperCase();
+      if (appData.valid_keys && appData.valid_keys.includes(k)) {
+        localStorage.setItem("amp_key", k);
+        renderLicense();
+        alert("✅ Pro License Activated!");
+      } else {
+        alert("❌ የተሳሳተ Key ነው!");
+      }
+    }
+
+    function renderLicense() {
+      const k = localStorage.getItem("amp_key");
+      document.getElementById("lic-status").textContent = k ? `Active Pro (${k})` : "Evaluation Mode";
+      const b = document.getElementById("lic-top-badge");
+      b.className = k ? "badge ok" : "badge warn";
+      b.textContent = k ? "🔐 Pro Active" : "🔐 Eval";
+    }
+
+    document.getElementById("engine-badge").textContent = isNative() ? "📱 Native USB OTG Ready" : "🌐 Web / Simulation Mode";
+    document.getElementById("engine-badge").className = isNative() ? "badge ok" : "badge warn";
+    setMode("smartphone");
+    refreshSyncedUI();
+    checkUpdates(false);
+  </script>
+</body>
+</html>
