@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <usb-device vendor-id="3725" />  <!-- MediaTek (0x0E8D) -->
+    <usb-device vendor-id="6018" />  <!-- Spreadtrum / Unisoc (0x1782) -->
+    <usb-device vendor-id="1478" />  <!-- Qualcomm (0x05C6) -->
+    <usb-device vendor-id="1256" />  <!-- Samsung (0x04E8) -->
+    <usb-device vendor-id="6353" />  <!-- Google / Android ADB & Fastboot (0x18D1) -->
+    <usb-device vendor-id="10007" /> <!-- Xiaomi (0x2717) -->
+    <usb-device vendor-id="8921" />  <!-- OPPO / Realme (0x22D9) -->
+    <usb-device vendor-id="4817" />  <!-- Huawei (0x12D1) -->
+    <usb-device vendor-id="1057" />  <!-- Nokia (0x0421) -->
+    <usb-device vendor-id="6790" />  <!-- CH340 / RDA Serial (0x1A86) -->
+    <usb-device vendor-id="1659" />  <!-- Prolific UART (0x067B) -->
+</resources>
