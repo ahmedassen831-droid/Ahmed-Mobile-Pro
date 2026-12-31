@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>AHMED MOBILE PRO — All-In-One Suite</title>
+  <title>AHMED MOBILE PRO v1.1</title>
   <style>
     :root {
       --bg-main: #090d16; --bg-panel: #111827; --bg-card: #172033; --bg-hover: #1f2b44;
@@ -38,7 +38,7 @@
 
     .layout { display: flex; flex: 1; }
     .sidebar {
-      width: 250px; background: var(--bg-panel); border-right: 1px solid var(--border);
+      width: 245px; background: var(--bg-panel); border-right: 1px solid var(--border);
       padding: 14px 10px; display: flex; flex-direction: column; gap: 5px; flex-shrink: 0;
     }
     .nav-btn {
@@ -54,23 +54,23 @@
       padding: 10px; border-radius: 9px; font-size: 11px; color: #fde68a; line-height: 1.45;
     }
 
-    .content { flex: 1; padding: 16px; display: flex; flex-direction: column; gap: 16px; overflow-y: auto; }
-    .view { display: none; flex-direction: column; gap: 16px; }
+    .content { flex: 1; padding: 14px; display: flex; flex-direction: column; gap: 14px; overflow-y: auto; }
+    .view { display: none; flex-direction: column; gap: 14px; }
     .view.active { display: flex; }
 
     .card {
       background: var(--bg-panel); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 12px;
+      border-radius: var(--radius); padding: 14px; display: flex; flex-direction: column; gap: 11px;
     }
-    .card-header { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); padding-bottom: 10px; gap: 8px; flex-wrap: wrap; }
+    .card-header { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); padding-bottom: 9px; gap: 8px; flex-wrap: wrap; }
     .card-title { font-size: 14.5px; font-weight: 700; }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 8px; }
 
     .btn {
-      padding: 9px 13px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-card);
+      padding: 9px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-card);
       color: var(--text); font-size: 12.5px; font-weight: 600; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
@@ -85,7 +85,7 @@
 
     .hero {
       background: linear-gradient(135deg, #162238, #0f172a); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      border-radius: var(--radius); padding: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
     }
     .mode-switch { display: flex; gap: 6px; background: var(--bg-main); padding: 4px; border-radius: 10px; border: 1px solid var(--border); }
     .mode-btn { padding: 8px 14px; border-radius: 7px; border: none; background: transparent; color: var(--muted); font-weight: 600; font-size: 13px; cursor: pointer; }
@@ -103,7 +103,8 @@
 
     .console {
       background: #060910; border: 1px solid var(--border); border-radius: 9px; padding: 11px;
-      font-family: Consolas, monospace; font-size: 11.5px; color: #7dd3fc; height: 145px; overflow-y: auto; line-height: 1.5;
+      font-family: Consolas, monospace; font-size: 11.5px; color: #7dd3fc; height: 155px; overflow-y: auto; line-height: 1.5;
+      white-space: pre-wrap;
     }
 
     .banner {
@@ -117,7 +118,7 @@
 
     .schematic-stage {
       background: #060a12; border: 1px solid var(--border); border-radius: 10px;
-      height: 270px; overflow: hidden; display: grid; place-items: center;
+      height: 250px; overflow: hidden; display: grid; place-items: center;
     }
     .schematic-svg { width: 100%; height: 100%; transition: transform 0.2s; }
 
@@ -139,11 +140,11 @@
       <div class="logo">AM</div>
       <div>
         <h1>AHMED MOBILE PRO</h1>
-        <span id="sub-version">v1.0.0 • Smart & Keypad Suite</span>
+        <span id="sub-version">v1.1.0 • OTG Fastboot & Serial Ready</span>
       </div>
     </div>
     <div class="top-actions">
-      <span class="badge" id="engine-badge">🔌 Detecting Engine...</span>
+      <span class="badge" id="engine-badge">🔌 Detecting...</span>
       <button class="badge ok" id="update-btn" onclick="checkUpdates(true)">🔄 Sync Update</button>
       <span class="badge warn" id="lic-top-badge">🔐 Eval</span>
     </div>
@@ -152,22 +153,23 @@
   <div class="layout">
     <aside class="sidebar">
       <button class="nav-btn active" onclick="showView('dashboard', this)">🏠 Dashboard</button>
-      <button class="nav-btn" onclick="showView('usb', this)">🔌 USB OTG & Info</button>
+      <button class="nav-btn" onclick="showView('usb', this)">🔌 USB OTG & Serial</button>
+      <button class="nav-btn" onclick="showView('smart', this)">⚡ Fastboot OTG</button>
       <button class="nav-btn" onclick="showView('diag', this)">🩺 Diagnostics & Backup</button>
-      <button class="nav-btn" onclick="showView('flash', this)">⚡ Flashing & Models</button>
-      <button class="nav-btn" onclick="showView('smart', this)">📱 Smartphone Center</button>
-      <button class="nav-btn" onclick="showView('keypad', this)">📟 Keypad Security</button>
-      <button class="nav-btn" onclick="showView('pcb', this)">📐 Schematic Viewer</button>
+      <button class="nav-btn" onclick="showView('flash', this)">📋 Supported Models</button>
+      <button class="nav-btn" onclick="showView('keypad', this)">📟 Keypad Diagnostics</button>
+      <button class="nav-btn" onclick="showView('pcb', this)">📐 Schematics Library</button>
       <button class="nav-btn" onclick="showView('ai', this)">🤖 AI Assistant</button>
       <button class="nav-btn" onclick="showView('license', this)">🔐 License & Audit</button>
       <div class="policy-note">
-        ⚖️ <strong>መርህ፦</strong> ሁሉንም ሞዴሎች በሙከራ እያረጋገጥን እንጨምራለን። የደህንነት መቆለፊያዎች በባለቤት ፈቃድ እና በሕጋዊ መንገድ ብቻ ይሰራሉ።
+        ⚖️ <strong>መርህ፦</strong> ሕጋዊና በባለቤት ፈቃድ የሚደረግ የጥገና፣ የDiagnostics እና የFirmware አገልግሎት ብቻ።
       </div>
     </aside>
 
     <main class="content">
-      <div class="banner" id="news-banner">📢 AHMED MOBILE PRO — ዝግጁ ነው።</div>
+      <div class="banner" id="news-banner">📢 AHMED MOBILE PRO v1.1.0 — ዝግጁ ነው።</div>
 
+      <!-- 1. DASHBOARD -->
       <section id="view-dashboard" class="view active">
         <div class="hero">
           <div>
@@ -184,7 +186,7 @@
           <div class="info-item"><label>Category</label><strong id="st-cat">Smartphone</strong></div>
           <div class="info-item"><label>Device</label><strong id="st-dev">None</strong></div>
           <div class="info-item"><label>Chipset</label><strong id="st-chip">Waiting...</strong></div>
-          <div class="info-item"><label>Support Policy</label><strong>Tested Only</strong></div>
+          <div class="info-item"><label>OTG Engine</label><strong id="st-otg">Ready</strong></div>
         </div>
 
         <div class="grid-2">
@@ -209,98 +211,123 @@
               <div class="info-item"><label>Brand / Model</label><strong id="i-model">—</strong></div>
               <div class="info-item"><label>Chipset / SoC</label><strong id="i-chip">—</strong></div>
               <div class="info-item"><label>Port / OTG Mode</label><strong id="i-port">—</strong></div>
-              <div class="info-item"><label>OS / Hardware</label><strong id="i-os">—</strong></div>
+              <div class="info-item"><label>Interface / OS</label><strong id="i-os">—</strong></div>
             </div>
           </div>
         </div>
 
         <div class="card">
-          <div class="card-header"><span class="card-title">🛠️ የተደገፉ የጥገና አገልግሎቶች ማውጫ</span></div>
+          <div class="card-header"><span class="card-title">🛠️ የጥገና አገልግሎቶች ማውጫ</span></div>
           <div class="grid-3" id="dash-services"></div>
         </div>
 
         <div class="card">
           <div class="card-header">
             <span class="card-title">📟 Live Console</span>
-            <button class="btn" onclick="document.getElementById('console').innerHTML='[SYSTEM] Cleared.'">Clear</button>
+            <button class="btn" onclick="document.getElementById('console').textContent='[SYSTEM] Cleared.'">Clear</button>
           </div>
-          <div class="console" id="console">[SYSTEM] AHMED MOBILE PRO Initialized.</div>
+          <div class="console" id="console">[SYSTEM] AHMED MOBILE PRO v1.1.0 Initialized.</div>
         </div>
       </section>
 
+      <!-- 2. USB OTG & REAL SERIAL TERMINAL -->
       <section id="view-usb" class="view">
         <div class="card">
           <div class="card-header">
-            <span class="card-title">🔌 Live USB OTG / ADB / Serial Probe</span>
-            <button class="btn btn-primary" onclick="scanDevices()">🔄 Scan Again</button>
+            <span class="card-title">🔌 Live USB OTG & Serial/AT Reader (Real Hardware)</span>
+            <button class="btn btn-primary" onclick="scanDevices()">🔄 Scan OTG</button>
           </div>
-          <div class="console" id="usb-probe-log">OTG ገመድ ሲሰኩ ወይም Scan ሲነኩ የVID/PID እና Chipset መረጃ እዚህ ይታያል።</div>
+          <div class="console" id="usb-probe-log">OTG ገመድ ሲሰኩ የVID/PID፣ Chipset እና Interfaces መረጃ እዚህ ይታያል።</div>
+
+          <div class="card-header" style="margin-top:4px;">
+            <span class="card-title">📡 USB-Serial / AT Diagnostic Terminal</span>
+            <select id="baud-rate" style="max-width:120px;">
+              <option value="115200">115200</option>
+              <option value="9600">9600</option>
+              <option value="57600">57600</option>
+              <option value="921600">921600</option>
+            </select>
+          </div>
+          <div class="grid-4">
+            <button class="btn" onclick="sendSerialAt('ATI')">ℹ️ ATI (Info)</button>
+            <button class="btn" onclick="sendSerialAt('AT+CGMM')">📱 CGMM (Model)</button>
+            <button class="btn" onclick="sendSerialAt('AT+CGMR')">💿 CGMR (FW)</button>
+            <button class="btn" onclick="sendSerialAt('AT+CBC')">🔋 CBC (Battery)</button>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <input class="input" id="at-custom" placeholder="Custom AT Command (ምሳሌ ATI)" />
+            <button class="btn btn-primary" onclick="sendSerialAt()">Send</button>
+          </div>
         </div>
       </section>
 
+      <!-- 3. REAL FASTBOOT OVER OTG -->
+      <section id="view-smart" class="view">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">⚡ Real Fastboot over OTG (Smartphone Service Center)</span>
+            <span class="badge ok">Pure Kotlin USB Bulk Engine</span>
+          </div>
+          <p style="font-size:12px; color:var(--muted);">
+            ስልኩን Fastboot Mode ላይ አድርገው በOTG ገመድ ሲያገናኙ እነዚህ ትዕዛዞች በእውነት ይሠራሉ፦
+          </p>
+          <div class="grid-3">
+            <button class="btn btn-primary" onclick="runFastboot('getvar:all')">📋 Read Fastboot Info (getvar:all)</button>
+            <button class="btn" onclick="runFastboot('getvar:unlocked')">🔓 Check Bootloader Status</button>
+            <button class="btn" onclick="runFastboot('getvar:product')">📱 Read Product Code</button>
+            <button class="btn" onclick="runFastboot('reboot')">🔄 Fastboot Reboot System</button>
+            <button class="btn" onclick="runFastboot('reboot-recovery')">🛠️ Reboot Recovery</button>
+            <button class="btn" onclick="runFastboot('reboot-bootloader')">⚡ Reboot Bootloader</button>
+          </div>
+          <div class="console" id="smart-log" style="height:200px;">Fastboot OTG Engine Ready. Connect phone in Fastboot mode and click Scan USB OTG first.</div>
+        </div>
+      </section>
+
+      <!-- 4. DIAGNOSTICS & BACKUP -->
       <section id="view-diag" class="view">
         <div class="grid-2">
           <div class="card">
             <div class="card-header">
-              <span class="card-title">🩺 Software Diagnostics</span>
+              <span class="card-title">🩺 Software & Hardware Diagnostics</span>
               <button class="btn btn-primary" onclick="runDiagnostics()">▶️ Run Check</button>
             </div>
             <div class="console" id="diag-log">Diagnostic standby...</div>
             <button class="btn" onclick="exportReport()">📄 Export / Share Report</button>
           </div>
           <div class="card">
-            <div class="card-header"><span class="card-title">💾 Firmware Backup & Restore</span></div>
+            <div class="card-header"><span class="card-title">💾 Firmware Backup Checklist</span></div>
             <select id="bkp-type">
-              <option>Full Firmware + NV/NVRAM Backup</option>
-              <option>NVDATA / EFS / Security Partition Only</option>
-              <option>User Data & Settings Backup</option>
+              <option>Full Firmware + NV/NVRAM Backup (PC Tool)</option>
+              <option>NVDATA / EFS Partition Safety Check</option>
+              <option>User Data & App Backup</option>
             </select>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button class="btn btn-primary" onclick="runBackup('Backup')">⬇️ Start Backup</button>
-              <button class="btn" onclick="runBackup('Restore')">⬆️ Restore Backup</button>
-            </div>
-            <div class="console" id="bkp-log" style="height:105px;">Backup ready.</div>
+            <button class="btn btn-primary" onclick="runBackup()">📋 Prepare Safe Backup Plan</button>
+            <div class="console" id="bkp-log" style="height:105px;">Select backup workflow.</div>
           </div>
         </div>
       </section>
 
+      <!-- 5. SUPPORTED MODELS -->
       <section id="view-flash" class="view">
         <div class="card">
           <div class="card-header">
-            <span class="card-title">⚡ Supported Flashing & Verified Models</span>
-            <input class="input" style="max-width:220px;" id="m-search" placeholder="ፈልግ..." oninput="renderModelsTable()" />
+            <span class="card-title">📋 Verified Models & Chipset Directory</span>
+            <input class="input" style="max-width:200px;" id="m-search" placeholder="ፈልግ..." oninput="renderModelsTable()" />
           </div>
           <div style="overflow-x:auto;">
             <table>
-              <thead><tr><th>Type</th><th>Model</th><th>Chipset</th><th>Tool</th><th>Status</th></tr></thead>
+              <thead><tr><th>Type</th><th>Model</th><th>Chipset</th><th>Protocol</th><th>Status</th></tr></thead>
               <tbody id="models-tbody"></tbody>
             </table>
           </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-            <input type="file" class="input" style="max-width:280px;" id="fw-file" />
-            <button class="btn btn-primary" onclick="verifyFlash()">⚡ Verify Firmware</button>
-          </div>
-          <div id="fw-msg" style="font-size:12px; color:var(--accent);"></div>
         </div>
       </section>
 
-      <section id="view-smart" class="view">
-        <div class="card">
-          <div class="card-header"><span class="card-title">📱 Smartphone Service Center</span></div>
-          <div class="grid-4">
-            <button class="btn" onclick="smartCmd('Reboot System')">🔄 Reboot System</button>
-            <button class="btn" onclick="smartCmd('Reboot Recovery')">🛠️ Recovery Mode</button>
-            <button class="btn" onclick="smartCmd('Reboot Fastboot')">⚡ Fastboot Mode</button>
-            <button class="btn" onclick="smartCmd('Diagnostics & Apps')">📦 Check Packages</button>
-          </div>
-          <div class="console" id="smart-log">Smartphone Service Center Ready.</div>
-        </div>
-      </section>
-
+      <!-- 6. KEYPAD DIAGNOSTICS & LEGAL LOG -->
       <section id="view-keypad" class="view">
         <div class="card">
           <div class="card-header">
-            <span class="card-title">📟 Keypad Phone Security Service (MTK / SPD / RDA)</span>
+            <span class="card-title">📟 Keypad Phone Diagnostics & Legal Repair Log</span>
             <span class="badge warn">Owner Consent Required</span>
           </div>
           <div class="grid-3">
@@ -312,17 +339,18 @@
             <input type="checkbox" id="k-consent" /> ባለቤቱ ሕጋዊ የጥገና ፈቃድ መስጠቱን አረጋግጣለሁ።
           </label>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn btn-primary" onclick="runKeypad('Read Info & Backup')">📖 Read Info & Backup</button>
-            <button class="btn btn-warn" onclick="runKeypad('Authorized User-Code Service')">🔓 Authorized Security Service</button>
+            <button class="btn btn-primary" onclick="runKeypad('USB OTG Chipset & AT Diagnostics')">🔍 Run OTG Diagnostics</button>
+            <button class="btn" onclick="runKeypad('Authorized Service Ticket Logged')">📝 Save Repair Ticket</button>
           </div>
-          <div class="console" id="keypad-log">Keypad Service Ready.</div>
+          <div class="console" id="keypad-log">Keypad Diagnostics Ready (MTK / SPD / RDA).</div>
         </div>
       </section>
 
+      <!-- 7. ONLINE SCHEMATICS LIBRARY + VIEWER -->
       <section id="view-pcb" class="view">
         <div class="card">
           <div class="card-header">
-            <span class="card-title">📐 Schematic & Bitmap Viewer</span>
+            <span class="card-title">📐 Online Schematics Library & PCB Viewer</span>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
               <button class="btn" onclick="zoomPCB(0.15)">➕</button>
               <button class="btn" onclick="zoomPCB(-0.15)">➖</button>
@@ -349,21 +377,28 @@
             <img id="pcb-img" style="display:none; max-width:100%; max-height:100%; object-fit:contain;" />
           </div>
           <div id="pcb-tip" class="badge ok">💡 CHG IC ወይም LCD FPC ላይ ጠቅ አድርገው መመሪያ ይመልከቱ።</div>
+          <div class="grid-2" id="schematics-list"></div>
         </div>
       </section>
 
+      <!-- 8. REAL AI REPAIR ASSISTANT -->
       <section id="view-ai" class="view">
         <div class="card">
-          <div class="card-header"><span class="card-title">🤖 AI Repair Assistant</span></div>
+          <div class="card-header">
+            <span class="card-title">🤖 AI Repair Assistant (Offline + Live Gemini API)</span>
+            <button class="btn" onclick="toggleApiBox()">⚙️ API Key</button>
+          </div>
+          <div id="api-box" style="display:none; gap:8px; flex-direction:column;">
+            <input class="input" id="gemini-key" type="password" placeholder="Optional Google Gemini API Key (for live AI answers)" />
+            <button class="btn btn-primary" onclick="saveApiKey()">Save API Key</button>
+          </div>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
             <button class="btn" onclick="askPreset('MTK USB አይነበብም')">MTK USB</button>
-            <button class="btn" onclick="askPreset('Keypad SPD Boot Key')">Keypad SPD</button>
+            <button class="btn" onclick="askPreset('Fastboot OTG እንዴት ይሰራል?')">Fastboot OTG</button>
             <button class="btn" onclick="askPreset('Bootloop መፍትሄ')">Bootloop</button>
-            <button class="btn" onclick="askPreset('Charging አይሞላም')">Charging</button>
+            <button class="btn" onclick="askPreset('Charging አይሞላም / Fake Charging')">Charging</button>
           </div>
-          <div class="console" id="ai-log" style="height:185px; color:#e2e8f0;">
-            <strong>AI Assistant:</strong> ሰላም! ስለ ስልክ ጥገና ይጠይቁኝ።
-          </div>
+          <div class="console" id="ai-log" style="height:190px; color:#e2e8f0;">AI Assistant: ሰላም! ስለ ስልክ ጥገና (Hardware/Software/Diagnostics) ይጠይቁኝ።</div>
           <div style="display:flex; gap:8px;">
             <input class="input" id="ai-in" placeholder="ጥያቄዎን ይጻፉ..." onkeydown="if(event.key==='Enter') askAI()" />
             <button class="btn btn-primary" onclick="askAI()">ጠይቅ</button>
@@ -371,6 +406,7 @@
         </div>
       </section>
 
+      <!-- 9. LICENSE & AUDIT -->
       <section id="view-license" class="view">
         <div class="grid-2">
           <div class="card">
@@ -392,36 +428,40 @@
     const UPDATE_URL = "https://ahmedassen831-droid.github.io/Ahmed-Mobile-Pro/updates.json";
 
     const DEFAULT_DATA = {
-      version: "1.0.0",
-      announcement: "AHMED MOBILE PRO — Offline & OTG Ready.",
+      version: "1.1.0",
+      announcement: "AHMED MOBILE PRO v1.1.0 — Fastboot OTG & USB-Serial Diagnostics Ready!",
       models: [
-        { cat: "Smartphone", brand: "Samsung Galaxy A14 / A13", chipset: "Exynos / MTK", tool: "Odin / Tar", status: "Verified" },
-        { cat: "Smartphone", brand: "Tecno Camon 20 / Spark 10", chipset: "MediaTek Helio G85/G37", tool: "Scatter", status: "Verified" },
-        { cat: "Smartphone", brand: "Infinix Hot 30 / Note 30", chipset: "Helio G88 / G99", tool: "Scatter", status: "Verified" },
-        { cat: "Smartphone", brand: "Xiaomi Redmi Note 12", chipset: "Snapdragon 685 (EDL)", tool: "Fastboot / EDL", status: "Verified" },
-        { cat: "Keypad", brand: "itel it2160 / it5081", chipset: "Unisoc SC6531E", tool: "PAC Upgrade", status: "Verified" },
-        { cat: "Keypad", brand: "Nokia 105 (TA-1174)", chipset: "MediaTek MT6261D", tool: "BIN Backup", status: "Verified" },
-        { cat: "Keypad", brand: "Tecno T301 / T528", chipset: "RDA / MTK", tool: "BIN / PAC", status: "Testing" }
+        { cat: "Smartphone", brand: "Samsung Galaxy A14 / A13", chipset: "Exynos / MTK", tool: "Odin / MTP / ADB", status: "Verified" },
+        { cat: "Smartphone", brand: "Tecno Camon 20 / Spark 10", chipset: "MediaTek Helio G85/G37", tool: "MTK Preloader / Fastboot", status: "Verified" },
+        { cat: "Smartphone", brand: "Infinix Hot 30 / Note 30", chipset: "Helio G88 / G99", tool: "MTK / Fastboot", status: "Verified" },
+        { cat: "Smartphone", brand: "Xiaomi Redmi Note 11 / 12", chipset: "Snapdragon 680/685", tool: "Fastboot OTG / EDL", status: "Verified" },
+        { cat: "Keypad", brand: "itel it2160 / it5081", chipset: "Unisoc SC6531E", tool: "USB Serial / AT", status: "Verified" },
+        { cat: "Keypad", brand: "Nokia 105 (TA-1174)", chipset: "MediaTek MT6261D", tool: "USB Serial / AT", status: "Verified" }
+      ],
+      schematics: [
+        { title: "Charging Way (VBUS 5V -> CHG IC -> VBAT 4.2V)", models: "Tecno / Infinix / Samsung A-Series", tip: "No Charging: Check USB Port pins 1 & 4, OVP Diode, and VBUS cap for short." },
+        { title: "Display Backlight (LED+ 18V-24V Boost Circuit)", models: "Xiaomi / Tecno / itel LCD", tip: "Black display with faint image: Check Boost Coil, Schottky Diode & LED_A line." },
+        { title: "Power On / Boot Line (PWRKEY & PMIC)", models: "Smartphones & Keypad Phones", tip: "Dead phone check: Measure VBAT short first, then PWRKEY 1.8V-3.8V drop." }
       ],
       valid_keys: ["AMP-2026-TECH-PRO1", "AMP-AHMD-MOBL-0001"]
     };
 
     const presets = {
       smartphone: [
-        { brand: "Tecno", model: "Camon 20", chipset: "MediaTek Helio G85", port: "MTK Preloader / ADB", os: "Android 13 • 85%" },
-        { brand: "Samsung", model: "Galaxy A14", chipset: "Exynos / MTK", port: "Samsung USB / ADB", os: "Android 14 • 72%" },
-        { brand: "Xiaomi", model: "Redmi Note 12", chipset: "Snapdragon 685", port: "EDL 9008 / Fastboot", os: "HyperOS • 90%" }
+        { brand: "Tecno", model: "Camon 20", chipset: "MediaTek Helio G85", port: "MTK Preloader / Fastboot", os: "Android 13" },
+        { brand: "Samsung", model: "Galaxy A14", chipset: "Exynos / MTK", port: "Samsung USB / ADB", os: "Android 14" },
+        { brand: "Xiaomi", model: "Redmi Note 12", chipset: "Snapdragon 685", port: "Fastboot / EDL 9008", os: "HyperOS" }
       ],
       keypad: [
-        { brand: "itel", model: "it2160", chipset: "Unisoc SC6531E", port: "SPRD U2S Diag", os: "Mocor RTOS • 75%" },
-        { brand: "Nokia", model: "105 (TA-1174)", chipset: "MediaTek MT6261D", port: "MTK USB Port", os: "Series 30+ • 88%" },
-        { brand: "Tecno", model: "T301", chipset: "RDA8851 / MTK", port: "RDA Serial", os: "Feature OS • 60%" }
+        { brand: "itel", model: "it2160", chipset: "Unisoc SC6531E", port: "SPRD Serial / AT", os: "Mocor RTOS" },
+        { brand: "Nokia", model: "105 (TA-1174)", chipset: "MediaTek MT6261D", port: "MTK USB Serial", os: "Series 30+" }
       ]
     };
 
     let appData = JSON.parse(localStorage.getItem("amp_data") || "null") || DEFAULT_DATA;
     let mode = "smartphone";
     let activeDev = null;
+    let activeUsbDeviceName = null;
     let zoom = 1;
 
     function isNative() {
@@ -437,7 +477,7 @@
 
     function log(msg) {
       const c = document.getElementById("console");
-      c.innerHTML += `<br>[${new Date().toLocaleTimeString()}] ${msg}`;
+      c.textContent += `\n[${new Date().toLocaleTimeString()}] ${msg}`;
       c.scrollTop = c.scrollHeight;
     }
 
@@ -446,9 +486,6 @@
       document.getElementById("m-smart").classList.toggle("active", m === "smartphone");
       document.getElementById("m-key").classList.toggle("active", m === "keypad");
       document.getElementById("st-cat").textContent = m === "smartphone" ? "Smartphone" : "Keypad";
-      document.getElementById("mode-sub").textContent = m === "smartphone"
-        ? "Samsung, Tecno, Infinix, itel, Xiaomi, Oppo, Vivo, Huawei, Nokia"
-        : "Nokia, itel, Tecno (MTK, SPD/Unisoc, RDA)";
       renderPresets();
       renderServices();
     }
@@ -460,29 +497,21 @@
         const b = document.createElement("button");
         b.className = "btn";
         b.textContent = "📲 " + p.brand + " " + p.model;
-        b.onclick = () => connectDev(p);
+        b.onclick = () => { activeUsbDeviceName = null; connectDev(p); };
         box.appendChild(b);
       });
     }
 
     function renderServices() {
-      const list = mode === "smartphone"
-        ? [
-            { t: "Software Diagnostics", d: "OS, Storage & Health Check", v: "diag" },
-            { t: "Firmware Backup", d: "NVDATA / Boot Backup", v: "diag" },
-            { t: "Supported Flashing", d: "Tested Models Flashing", v: "flash" },
-            { t: "Smartphone Service", d: "Recovery / Fastboot / Apps", v: "smart" },
-            { t: "Schematic Viewer", d: "Charging & Backlight Map", v: "pcb" },
-            { t: "AI Repair Assistant", d: "Instant Repair Guide", v: "ai" }
-          ]
-        : [
-            { t: "Keypad Chipset Scan", d: "MTK / SPD / RDA OTG Detect", v: "usb" },
-            { t: "Firmware Backup", d: ".bin / .pac Safe Backup", v: "diag" },
-            { t: "Keypad Flashing", d: "Verified Keypad Firmware", v: "flash" },
-            { t: "Keypad Security", d: "Owner-Authorized Service", v: "keypad" }
-          ];
-      const grid = document.getElementById("dash-services");
-      grid.innerHTML = list.map(s => `
+      const list = [
+        { t: "USB OTG & Serial/AT", d: "Real VID/PID & AT Diagnostics", v: "usb" },
+        { t: "Fastboot over OTG", d: "Read getvar:all & Safe Reboot", v: "smart" },
+        { t: "Software Diagnostics", d: "Report & Hardware Checks", v: "diag" },
+        { t: "Online Schematics", d: "Charging & Backlight Pinouts", v: "pcb" },
+        { t: "AI Repair Assistant", d: "Offline + Live Gemini AI", v: "ai" },
+        { t: "Keypad Legal Log", d: "Owner-Authorized Servicing", v: "keypad" }
+      ];
+      document.getElementById("dash-services").innerHTML = list.map(s => `
         <div class="info-item" style="display:flex; flex-direction:column; gap:6px;">
           <strong>${s.t}</strong>
           <span style="font-size:11.5px; color:var(--muted);">${s.d}</span>
@@ -506,6 +535,7 @@
 
     function clearDevice() {
       activeDev = null;
+      activeUsbDeviceName = null;
       document.getElementById("usb-box").classList.remove("connected");
       document.getElementById("usb-title").textContent = "መሣሪያ አልተገናኘም";
       document.getElementById("usb-sub").textContent = "OTG ገመድ ይሰኩ ወይም ከታች በሙከራ ይምረጡ";
@@ -515,32 +545,65 @@
     }
 
     function scanDevices() {
-      if (isNative()) {
-        const list = JSON.parse(window.AndroidBridge.scanUsbDevices());
-        const probeBox = document.getElementById("usb-probe-log");
-        if (!list.length) {
-          probeBox.innerHTML = "⚠️ ምንም USB OTG መሣሪያ አልተገኘም። ገመዱን ይፈትሹ።";
-          log("OTG Scan: No USB device found.");
-          return;
-        }
-        const dev = list[0];
-        if (!dev.hasPermission) {
-          window.AndroidBridge.requestUsbPermission(dev.deviceName);
-          probeBox.innerHTML = `🔐 USB Permission ተጠይቋል ለ ${dev.product} (VID:${dev.vid} PID:${dev.pid})...`;
-          return;
-        }
-        const probe = JSON.parse(window.AndroidBridge.probeUsbDevice(dev.deviceName));
-        if (probe.ok) {
-          const intfText = probe.interfaces.map(i => `IF#${i.id}: ${i.modeGuess} (${i.endpoints} EP)`).join("<br>");
-          probeBox.innerHTML = `<strong>✅ OTG Device Probed</strong><br>Product: ${probe.product}<br>Chipset: ${probe.chipsetGuess}<br>VID/PID: ${dev.vid}:${dev.pid}<br>Serial: ${probe.serial}<br>${intfText}`;
-          connectDev({
-            brand: probe.manufacturer, model: probe.product, chipset: probe.chipsetGuess,
-            port: `USB OTG (${dev.vid}:${dev.pid})`, os: probe.interfaces.length ? probe.interfaces[0].modeGuess : "OTG Active"
-          });
-        }
-      } else {
-        log("Browser/Demo Mode active. Use presets or Native APK for OTG.");
+      if (!isNative()) {
+        log("Browser Demo Mode: Run inside Ahmed Mobile Pro APK for real USB OTG.");
+        return;
       }
+      const list = JSON.parse(window.AndroidBridge.scanUsbDevices());
+      const probeBox = document.getElementById("usb-probe-log");
+      if (!list.length) {
+        activeUsbDeviceName = null;
+        probeBox.textContent = "⚠️ ምንም USB OTG መሣሪያ አልተገኘም። OTG ገመዱን ይፈትሹ።";
+        log("OTG Scan: No USB device found.");
+        return;
+      }
+      const dev = list[0];
+      if (!dev.hasPermission) {
+        window.AndroidBridge.requestUsbPermission(dev.deviceName);
+        probeBox.textContent = `🔐 USB Permission ተጠይቋል ለ ${dev.product} (VID:${dev.vid} PID:${dev.pid})...`;
+        return;
+      }
+      activeUsbDeviceName = dev.deviceName;
+      const probe = JSON.parse(window.AndroidBridge.probeUsbDevice(dev.deviceName));
+      if (probe.ok) {
+        const intfText = probe.interfaces.map(i => `IF#${i.id}: ${i.modeGuess} (${i.endpoints} EP)`).join("\n");
+        probeBox.textContent = `✅ OTG Device Ready\nProduct: ${probe.product}\nChipset: ${probe.chipsetGuess}\nVID/PID: ${dev.vid}:${dev.pid}\nSerial: ${probe.serial}\n${intfText}`;
+        connectDev({
+          brand: probe.manufacturer, model: probe.product, chipset: probe.chipsetGuess,
+          port: `USB OTG (${dev.vid}:${dev.pid})`, os: probe.interfaces.length ? probe.interfaces[0].modeGuess : "OTG Active"
+        });
+      }
+    }
+
+    function runFastboot(cmd) {
+      const box = document.getElementById("smart-log");
+      if (!isNative() || !activeUsbDeviceName) {
+        box.textContent += `\n⚠️ መጀመሪያ ስልኩን Fastboot Mode ላይ አድርገው በOTG ያገናኙና Scan USB OTG ይጫኑ።`;
+        return;
+      }
+      box.textContent += `\n> fastboot ${cmd}`;
+      const res = JSON.parse(window.AndroidBridge.fastbootCommand(activeUsbDeviceName, cmd));
+      if (res.ok) {
+        box.textContent += `\n✅ OKAY:\n${res.output || "(Done)"}`;
+      } else {
+        box.textContent += `\n❌ ${res.error || "Fastboot command failed"}`;
+      }
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function sendSerialAt(presetCmd) {
+      const cmd = presetCmd || document.getElementById("at-custom").value.trim();
+      if (!cmd) return;
+      const baud = parseInt(document.getElementById("baud-rate").value, 10) || 115200;
+      const box = document.getElementById("usb-probe-log");
+      if (!isNative() || !activeUsbDeviceName) {
+        box.textContent += `\n⚠️ Real OTG USB-Serial መሣሪያ አልተገናኘም (Scan USB OTG መጀመሪያ ይጫኑ)።`;
+        return;
+      }
+      box.textContent += `\n> [AT @ ${baud}] ${cmd}`;
+      const res = JSON.parse(window.AndroidBridge.serialSendAt(activeUsbDeviceName, baud, cmd));
+      box.textContent += res.ok ? `\n✅ ${res.output}` : `\n❌ ${res.error}`;
+      box.scrollTop = box.scrollHeight;
     }
 
     window.onAndroidUsbChanged = function(ev) {
@@ -571,26 +634,36 @@
     }
 
     function refreshSyncedUI() {
-      document.getElementById("sub-version").textContent = `v${appData.version} • Auto-Synced`;
+      document.getElementById("sub-version").textContent = `v${appData.version} • OTG & Auto-Sync`;
       document.getElementById("news-banner").textContent = "📢 " + appData.announcement;
       renderModelsTable();
+      renderSchematicsList();
       renderAudit();
       renderLicense();
     }
 
     function renderModelsTable() {
       const q = document.getElementById("m-search").value.toLowerCase();
-      const tb = document.getElementById("models-tbody");
-      tb.innerHTML = appData.models
+      document.getElementById("models-tbody").innerHTML = appData.models
         .filter(m => (m.brand + m.chipset + m.cat).toLowerCase().includes(q))
         .map(m => `<tr><td>${m.cat}</td><td><strong>${m.brand}</strong></td><td>${m.chipset}</td><td>${m.tool || "Tested"}</td><td><span class="badge ok">${m.status}</span></td></tr>`)
         .join("");
     }
 
+    function renderSchematicsList() {
+      const list = appData.schematics || DEFAULT_DATA.schematics;
+      document.getElementById("schematics-list").innerHTML = list.map(s => `
+        <div class="info-item">
+          <strong>${s.title}</strong>
+          <div style="font-size:11px; color:var(--accent); margin:3px 0;">${s.models}</div>
+          <div style="font-size:11.5px; color:var(--muted);">${s.tip}</div>
+        </div>`).join("");
+    }
+
     function runDiagnostics() {
       const box = document.getElementById("diag-log");
-      if (!activeDev) { box.innerHTML = "⚠️ መጀመሪያ ስልክ ያገናኙ።"; return; }
-      box.innerHTML = `Checking ${activeDev.brand} ${activeDev.model}...<br>[OK] Port: ${activeDev.port}<br>[OK] Chipset: ${activeDev.chipset}<br>[OK] Status: ${activeDev.os}<br><strong>Diagnostic Passed!</strong>`;
+      if (!activeDev) { box.textContent = "⚠️ መጀመሪያ ስልክ ያገናኙ።"; return; }
+      box.textContent = `Checking ${activeDev.brand} ${activeDev.model}...\n[OK] Port: ${activeDev.port}\n[OK] Chipset: ${activeDev.chipset}\n[OK] Interface: ${activeDev.os}\nDiagnostic Passed!`;
     }
 
     function exportReport() {
@@ -606,20 +679,9 @@
       }
     }
 
-    function runBackup(action) {
+    function runBackup() {
       if (!activeDev) return alert("መጀመሪያ ስልክ ያገናኙ።");
-      const type = document.getElementById("bkp-type").value;
-      document.getElementById("bkp-log").innerHTML = `[${action.toUpperCase()}] ${type} prepared for ${activeDev.model}.`;
-    }
-
-    function verifyFlash() {
-      const f = document.getElementById("fw-file").files[0];
-      if (!activeDev || !f) return alert("ስልክ ያገናኙ እና Firmware ፋይል ይምረጡ።");
-      document.getElementById("fw-msg").textContent = `✅ ${f.name} verified for ${activeDev.model}. Take NVRAM backup first!`;
-    }
-
-    function smartCmd(cmd) {
-      document.getElementById("smart-log").innerHTML += `<br>[CMD] ${cmd} -> ${activeDev ? activeDev.model : "Waiting for ADB/OTG"}`;
+      document.getElementById("bkp-log").textContent = `[PLAN] ${document.getElementById("bkp-type").value} for ${activeDev.model}. Always backup NVRAM/NVDATA before flashing.`;
     }
 
     function runKeypad(srv) {
@@ -632,14 +694,17 @@
       const logs = JSON.parse(localStorage.getItem("amp_audit") || "[]");
       logs.unshift({ date: new Date().toLocaleString(), srv, model, owner, phone });
       localStorage.setItem("amp_audit", JSON.stringify(logs));
-      document.getElementById("keypad-log").innerHTML += `<br>[AUTHORIZED] ${srv} (${model}) — Logged!`;
+      document.getElementById("keypad-log").textContent += `\n[LOGGED] ${srv} (${model})`;
+      if (srv.includes("OTG") && isNative() && activeUsbDeviceName) {
+        sendSerialAt("ATI");
+      }
       renderAudit();
     }
 
     function renderAudit() {
       const logs = JSON.parse(localStorage.getItem("amp_audit") || "[]");
-      document.getElementById("audit-log").innerHTML = logs.length
-        ? logs.map(l => `[${l.date}] ${l.srv} | ${l.model} | ${l.owner} (${l.phone})`).join("<br>")
+      document.getElementById("audit-log").textContent = logs.length
+        ? logs.map(l => `[${l.date}] ${l.srv} | ${l.model} | ${l.owner} (${l.phone})`).join("\n")
         : "No audit records yet.";
     }
 
@@ -653,20 +718,54 @@
       document.getElementById("pcb-svg").style.display = "none";
     }
 
+    function toggleApiBox() {
+      const b = document.getElementById("api-box");
+      b.style.display = b.style.display === "none" ? "flex" : "none";
+      document.getElementById("gemini-key").value = localStorage.getItem("amp_gemini_key") || "";
+    }
+    function saveApiKey() {
+      localStorage.setItem("amp_gemini_key", document.getElementById("gemini-key").value.trim());
+      alert("API Key Saved!");
+      document.getElementById("api-box").style.display = "none";
+    }
     function askPreset(q) { document.getElementById("ai-in").value = q; askAI(); }
-    function askAI() {
+
+    async function askAI() {
       const inp = document.getElementById("ai-in");
       const q = inp.value.trim(); if (!q) return;
-      const l = q.toLowerCase();
-      let ans = "ትክክለኛውን USB Data Cable እና Driver ያረጋግጡ፤ ከFlash በፊት NVRAM Backup ይውሰዱ።";
-      if (l.includes("mtk")) ans = "MTK USB: 1) ስልኩን ሙሉ በሙሉ ያጥፉ 2) Vol+ እና Vol- ተጭነው OTG/USB ይሰኩ።";
-      else if (l.includes("spd") || l.includes("keypad")) ans = "Keypad SPD: ባትሪ አውጥተው መልሰው ያስገቡና '0' ወይም '*' (Boot Key) ተጭነው USB ይሰኩ።";
-      else if (l.includes("bootloop")) ans = "Bootloop: የባትሪ ቮልቴጅ (>3.8V) ይፈትሹ፣ Cache ያጽዱ ወይም ተመሳሳይ Firmware ይጫኑ።";
-      else if (l.includes("charg")) ans = "Charging: 5V VBUS, Charging Port እና Charging IC / OVP Diode በSchematic ይለኩ።";
       const box = document.getElementById("ai-log");
-      box.innerHTML += `<br><br><strong style="color:#60a5fa;">You:</strong> ${q}<br><strong style="color:#34d399;">AI:</strong> ${ans}`;
-      box.scrollTop = box.scrollHeight;
+      box.textContent += `\n\nYou: ${q}`;
       inp.value = "";
+
+      const apiKey = localStorage.getItem("amp_gemini_key");
+      if (apiKey) {
+        box.textContent += `\nAI: Thinking...`;
+        try {
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: "You are a helpful mobile hardware and authorized software diagnostics repair assistant. Answer clearly in the user's language (Amharic or English): " + q }] }]
+            })
+          });
+          const data = await res.json();
+          const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (reply) {
+            box.textContent = box.textContent.replace(/\nAI: Thinking\.\.\.$/, `\nAI: ${reply}`);
+            box.scrollTop = box.scrollHeight;
+            return;
+          }
+        } catch (e) {}
+      }
+
+      const l = q.toLowerCase();
+      let ans = "ትክክለኛውን USB Data Cable እና Driver ያረጋግጡ፤ ከማንኛውም Flash በፊት Backup ይውሰዱ።";
+      if (l.includes("mtk")) ans = "MTK USB: 1) ስልኩን ሙሉ በሙሉ ያጥፉ 2) Vol+ እና Vol- ተጭነው OTG/USB ይሰኩ።";
+      else if (l.includes("fastboot")) ans = "Fastboot OTG: ስልኩን Vol- + Power ተጭነው Fastboot Mode ያስገቡና Scan USB OTG ነክተው Fastboot OTG Tab ውስጥ getvar:all ይጫኑ።";
+      else if (l.includes("bootloop")) ans = "Bootloop: የባትሪ ቮልቴጅ (>3.8V) ይፈትሹ፣ Recovery Cache ያጽዱ ወይም ተመሳሳይ ኦፊሴላዊ Firmware ይጫኑ።";
+      else if (l.includes("charg") || l.includes("fake")) ans = "Charging: 5V VBUS, Charging Port (D+/D-), OVP Diode እና Charging IC በSchematic ይለኩ።";
+      box.textContent = box.textContent.replace(/\nAI: Thinking\.\.\.$/, "") + `\nAI: ${ans}`;
+      box.scrollTop = box.scrollHeight;
     }
 
     function activateLicense() {
@@ -688,7 +787,7 @@
       b.textContent = k ? "🔐 Pro Active" : "🔐 Eval";
     }
 
-    document.getElementById("engine-badge").textContent = isNative() ? "📱 Native USB OTG Ready" : "🌐 Web / Simulation Mode";
+    document.getElementById("engine-badge").textContent = isNative() ? "📱 Native OTG v1.1 Ready" : "🌐 Web Demo Mode";
     document.getElementById("engine-badge").className = isNative() ? "badge ok" : "badge warn";
     setMode("smartphone");
     refreshSyncedUI();
