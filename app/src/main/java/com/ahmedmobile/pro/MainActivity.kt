@@ -8,6 +8,8 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.hardware.usb.UsbConstants
 import android.hardware.usb.UsbDevice
+import android.hardware.usb.UsbEndpoint
+import android.hardware.usb.UsbInterface
 import android.hardware.usb.UsbManager
 import android.os.Build
 import android.os.Bundle
@@ -16,6 +18,10 @@ import android.webkit.WebChromeClient
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.appcompat.app.AppCompatActivity
+import com.hoho.android.usbserial.driver.CdcAcmSerialDriver
+import com.hoho.android.usbserial.driver.ProbeTable
+import com.hoho.android.usbserial.driver.UsbSerialPort
+import com.hoho.android.usbserial.driver.UsbSerialProber
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -115,7 +121,7 @@ class MainActivity : AppCompatActivity() {
                 val pInfo = packageManager.getPackageInfo(packageName, 0)
                 val code = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) pInfo.longVersionCode else pInfo.versionCode.toLong()
                 JSONObject().apply {
-                    put("versionName", pInfo.versionName ?: "1.0.0")
+                    put("versionName", pInfo.versionName ?: "1.1.0")
                     put("versionCode", code)
                     put("packageName", packageName)
                 }.toString()
@@ -218,6 +224,159 @@ class MainActivity : AppCompatActivity() {
                 }.toString()
             } finally {
                 conn.close()
+            }
+        }
+
+        @JavascriptInterface
+        fun fastbootCommand(deviceName: String, cmd: String): String {
+            val allowed = setOf(
+                "getvar:all", "getvar:product", "getvar:unlocked", "getvar:serialno",
+                "getvar:battery-voltage", "getvar:current-slot",
+                "reboot", "reboot-bootloader", "reboot-recovery"
+            )
+            if (cmd !in allowed) {
+                return JSONObject().put("ok", false).put("error", "Command not in safe diagnostic allowlist").toString()
+            }
+
+            val device = usbManager.deviceList[deviceName]
+                ?: return JSONObject().put("ok", false).put("error", "Device not found").toString()
+            if (!usbManager.hasPermission(device)) {
+                return JSONObject().put("ok", false).put("error", "USB permission required").toString()
+            }
+
+            var fbIntf: UsbInterface? = null
+            for (i in 0 until device.interfaceCount) {
+                val intf = device.getInterface(i)
+                if (intf.interfaceClass == UsbConstants.USB_CLASS_VENDOR_SPEC &&
+                    intf.interfaceSubclass == 0x42 && intf.interfaceProtocol == 0x03
+                ) {
+                    fbIntf = intf
+                    break
+                }
+            }
+            if (fbIntf == null) {
+                return JSONObject().put("ok", false).put("error", "Fastboot interface not found. Put phone in Fastboot mode.").toString()
+            }
+
+            var epIn: UsbEndpoint? = null
+            var epOut: UsbEndpoint? = null
+            for (i in 0 until fbIntf.endpointCount) {
+                val ep = fbIntf.getEndpoint(i)
+                if (ep.type == UsbConstants.USB_ENDPOINT_XFER_BULK) {
+                    if (ep.direction == UsbConstants.USB_DIR_IN) epIn = ep
+                    else if (ep.direction == UsbConstants.USB_DIR_OUT) epOut = ep
+                }
+            }
+            if (epIn == null || epOut == null) {
+                return JSONObject().put("ok", false).put("error", "Fastboot bulk endpoints missing").toString()
+            }
+
+            val conn = usbManager.openDevice(device)
+                ?: return JSONObject().put("ok", false).put("error", "Cannot open USB device").toString()
+
+            return try {
+                if (!conn.claimInterface(fbIntf, true)) {
+                    return JSONObject().put("ok", false).put("error", "Failed to claim Fastboot interface").toString()
+                }
+                val outBytes = cmd.toByteArray(Charsets.US_ASCII)
+                val sent = conn.bulkTransfer(epOut, outBytes, outBytes.size, 3000)
+                if (sent < 0) {
+                    return JSONObject().put("ok", false).put("error", "Fastboot write failed").toString()
+                }
+
+                val lines = StringBuilder()
+                var okResult = false
+                var failMsg = ""
+                val buf = ByteArray(512)
+                for (step in 0 until 200) {
+                    val len = conn.bulkTransfer(epIn, buf, buf.size, 3000)
+                    if (len <= 0) break
+                    val pkt = String(buf, 0, len, Charsets.US_ASCII)
+                    when {
+                        pkt.startsWith("INFO") || pkt.startsWith("TEXT") -> {
+                            lines.append(pkt.substring(4).trim()).append("\n")
+                        }
+                        pkt.startsWith("OKAY") -> {
+                            val rest = pkt.substring(4).trim()
+                            if (rest.isNotEmpty()) lines.append(rest).append("\n")
+                            okResult = true
+                            break
+                        }
+                        pkt.startsWith("FAIL") -> {
+                            failMsg = pkt.substring(4).trim()
+                            break
+                        }
+                    }
+                }
+                JSONObject().apply {
+                    put("ok", okResult)
+                    put("output", lines.toString().trim())
+                    put("error", failMsg)
+                }.toString()
+            } finally {
+                try { conn.releaseInterface(fbIntf) } catch (_: Exception) {}
+                conn.close()
+            }
+        }
+
+        @JavascriptInterface
+        fun serialSendAt(deviceName: String, baudRate: Int, command: String): String {
+            val device = usbManager.deviceList[deviceName]
+                ?: return JSONObject().put("ok", false).put("error", "Device not found").toString()
+            if (!usbManager.hasPermission(device)) {
+                return JSONObject().put("ok", false).put("error", "USB permission required").toString()
+            }
+
+            var driver = UsbSerialProber.getDefaultProber().probeDevice(device)
+            if (driver == null) {
+                val customTable = ProbeTable().apply {
+                    addProduct(device.vendorId, device.productId, CdcAcmSerialDriver::class.java)
+                }
+                driver = UsbSerialProber(customTable).probeDevice(device)
+            }
+            if (driver == null || driver.ports.isEmpty()) {
+                return JSONObject().put("ok", false).put("error", "No USB-Serial/CDC port found on this device").toString()
+            }
+
+            val conn = usbManager.openDevice(device)
+                ?: return JSONObject().put("ok", false).put("error", "Cannot open USB device").toString()
+
+            val port = driver.ports[0]
+            var portOpened = false
+            return try {
+                port.open(conn)
+                portOpened = true
+                port.setParameters(baudRate, 8, UsbSerialPort.STOPBITS_1, UsbSerialPort.PARITY_NONE)
+                try {
+                    port.dtr = true
+                    port.rts = true
+                } catch (_: Exception) {}
+
+                val payload = (command.trim() + "\r\n").toByteArray(Charsets.UTF_8)
+                port.write(payload, 1500)
+
+                val out = StringBuilder()
+                val buf = ByteArray(1024)
+                for (i in 0 until 5) {
+                    val n = port.read(buf, 500)
+                    if (n > 0) {
+                        out.append(String(buf, 0, n, Charsets.UTF_8))
+                    } else if (out.isNotEmpty()) {
+                        break
+                    }
+                }
+                JSONObject().apply {
+                    put("ok", true)
+                    put("output", out.toString().trim().ifEmpty { "(No response from port)" })
+                }.toString()
+            } catch (e: Exception) {
+                JSONObject().put("ok", false).put("error", e.message ?: "Serial read/write failed").toString()
+            } finally {
+                if (portOpened) {
+                    try { port.close() } catch (_: Exception) {}
+                } else {
+                    try { conn.close() } catch (_: Exception) {}
+                }
             }
         }
     }
